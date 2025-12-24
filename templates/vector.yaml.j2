@@ -1,0 +1,19 @@
+---
+sources:
+  host_logs:
+    type: file
+    include:
+      - /var/log/syslog
+    read_from: beginning
+
+sinks:
+  clickhouse_logs:
+    type: clickhouse
+    inputs:
+      - host_logs
+    endpoint: "http://{{ clickhouse_host | default('127.0.0.1') }}:8123"
+    database: "logs"
+    table: "host_logs"
+    compression: gzip
+    encoding:
+      strategy: json
